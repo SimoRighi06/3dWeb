@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ondina · Hotel & piscina a Riva del Garda (demo)</title>
+    <meta
+      name="description"
+      content="Entra nella hall e tuffati in piscina: l'acqua si apre per te. Hotel con piscina salina a Riva del Garda. Progetto dimostrativo."
+    />
+    <meta name="theme-color" content="#c8553d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ondina · Hotel & piscina, Riva del Garda" />
+    <meta property="og:description" content="Entra, poi tuffati: l'acqua si apre per te." />
+    <meta property="og:locale" content="it_IT" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Hotel",
+        "name": "Ondina (demo)",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Riva del Garda",
+          "addressRegion": "TN",
+          "addressCountry": "IT"
+        },
+        "numberOfRooms": 22,
+        "amenityFeature": { "@type": "LocationFeatureSpecification", "name": "Piscina salina riscaldata", "value": true }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: Georgia, serif">
+        Ondina, hotel con piscina a Riva del Garda. Attiva JavaScript per l'esperienza completa.
+      </p>
+    </noscript>
+    <script type="module" src="/src/sites/ondina/main.tsx"></script>
+  </body>
+</html>
