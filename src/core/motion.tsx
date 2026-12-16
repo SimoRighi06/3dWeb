@@ -66,7 +66,11 @@ export function MotionProvider({ children }: { children: ReactNode }) {
           /* private mode – ignore */
         }
       },
-      downgrade: () => setTier((t) => (t === 'high' ? 'low' : 'static')),
+      // a tier forced with ?quality= (tests, screenshots) is never downgraded
+      downgrade: () => {
+        if (new URLSearchParams(window.location.search).has('quality')) return
+        setTier((t) => (t === 'high' ? 'low' : 'static'))
+      },
     }
   }, [pref, reduced, tier])
 

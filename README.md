@@ -12,7 +12,29 @@ npm run preview    # serve la build
 npm run glb -- in.glb public/models/out.glb   # comprime un modello 3D
 ```
 
-Parametri utili in URL: `?quality=high|low|static` forza il livello grafico.
+Parametri utili in URL: `?quality=high|low|static` forza il livello grafico
+(e blocca il declassamento automatico, utile per test e screenshot).
+
+## Demo incluse
+
+| URL | Demo | Idea |
+| --- | --- | --- |
+| `/` | **Pelèr Lake Suites** (Torbole) | lo scroll è la giornata sul lago |
+| `/piscina/` | **Ondina** (Riva del Garda) | entri nella hall, attraversi l'arco e ti tuffi: l'acqua della piscina si apre a destra e a sinistra |
+
+Ogni demo è una pagina HTML separata (input multipli in `vite.config.ts`) con il
+suo entry in `src/sites/<nome>/main.tsx`; `src/core` è condiviso.
+
+### Ondina: come funziona l'acqua che si apre
+
+L'acqua è un unico piano denso (vertici addensati vicino alla linea centrale).
+Nel vertex shader ogni vertice viene spinto lontano dal centro e, vicino al
+centro, abbassato fino al fondo vasca: la superficie si piega in due pareti
+d'acqua curve con la cresta di schiuma. Normali calcolate con le derivate
+nello shader, spruzzi con un `Points` additivo, caustiche sul fondo piastrellato.
+Tutto procedurale: la scena pesa ~8 KB gzip oltre a three.js. Su `low` il piano
+ha meno segmenti e gli spruzzi sono meno; su `static`/reduced-motion si vede un
+poster SVG con la stessa inquadratura.
 
 ## L'idea della demo
 
